@@ -1,0 +1,11 @@
+{
+  "items": [
+    {
+      "id": "company_root",
+      "type": "company",
+      "name": "智启科技有限公司",
+      "children": [],
+      "description": "创新驱动的科技公司"
+    }
+  ]
+}

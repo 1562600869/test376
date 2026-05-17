@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>团队绩效追踪与OKR对齐平台</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">📊</span>
+                <h1>绩效追踪平台</h1>
+            </div>
+            <div class="user-info">
+                <span id="currentUser">管理员</span>
+            </div>
+        </header>
+
+        <div class="main">
+            <nav class="sidebar">
+                <ul class="nav-menu">
+                    <li class="nav-item active" data-page="dashboard">
+                        <span class="nav-icon">🏠</span>
+                        <span>仪表盘</span>
+                    </li>
+                    <li class="nav-item" data-page="org">
+                        <span class="nav-icon">🏢</span>
+                        <span>组织架构</span>
+                    </li>
+                    <li class="nav-item" data-page="okrs">
+                        <span class="nav-icon">🎯</span>
+                        <span>OKR管理</span>
+                    </li>
+                    <li class="nav-item" data-page="progress">
+                        <span class="nav-icon">📈</span>
+                        <span>进度更新</span>
+                    </li>
+                    <li class="nav-item" data-page="meetings">
+                        <span class="nav-icon">💬</span>
+                        <span>一对一会议</span>
+                    </li>
+                    <li class="nav-item" data-page="surveys">
+                        <span class="nav-icon">📋</span>
+                        <span>脉搏调研</span>
+                    </li>
+                    <li class="nav-item" data-page="evaluations">
+                        <span class="nav-icon">⭐</span>
+                        <span>绩效评估</span>
+                    </li>
+                </ul>
+            </nav>
+
+            <main class="content">
+                <div id="page-dashboard" class="page active">
+                    <div class="page-header">
+                        <h2>仪表盘</h2>
+                        <p class="page-desc">概览团队整体绩效与OKR进展</p>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-info">
+                                <div class="stat-value" id="stat-employees">0</div>
+                                <div class="stat-label">员工总数</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🎯</div>
+                            <div class="stat-info">
+                                <div class="stat-value" id="stat-okrs">0</div>
+                                <div class="stat-label">活跃OKR</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📋</div>
+                            <div class="stat-info">
+                                <div class="stat-value" id="stat-surveys">0</div>
+                                <div class="stat-label">进行中调研</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⭐</div>
+                            <div class="stat-info">
+                                <div class="stat-value" id="stat-evaluations">0</div>
+                                <div class="stat-label">待处理评估</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dashboard-sections">
+                        <div class="dashboard-section">
+                            <h3>最近OKR进度</h3>
+                            <div id="recent-okrs" class="recent-list"></div>
+                        </div>
+                        <div class="dashboard-section">
+                            <h3>即将到来的会议</h3>
+                            <div id="upcoming-meetings" class="recent-list"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="page-org" class="page">
+                    <div class="page-header">
+                        <h2>组织架构</h2>
+                        <p class="page-desc">管理公司、部门、团队和个人</p>
+                        <button class="btn btn-primary" onclick="showAddOrgModal()">+ 添加组织</button>
+                    </div>
+                    <div class="org-container">
+                        <div class="org-tree" id="org-tree"></div>
+                        <div class="org-detail" id="org-detail">
+                            <div class="empty-state">
+                                <p>选择左侧节点查看详情</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="page-okrs" class="page">
+                    <div class="page-header">
+                        <h2>OKR管理</h2>
+                        <p class="page-desc">创建和管理各层级OKR，查看对齐关系</p>
+                        <div class="header-actions">
+                            <select id="okr-quarter-filter" class="form-control"></select>
+                            <button class="btn btn-primary" onclick="showAddOkrModal()">+ 创建OKR</button>
+                        </div>
+                    </div>
+                    <div class="okr-tabs">
+                        <button class="tab-btn active" data-tab="okr-list">OKR列表</button>
+                        <button class="tab-btn" data-tab="okr-tree">对齐树</button>
+                    </div>
+                    <div class="tab-content active" id="tab-okr-list">
+                        <div id="okr-list" class="okr-list"></div>
+                    </div>
+                    <div class="tab-content" id="tab-okr-tree">
+                        <div id="okr-tree-container" class="okr-tree-container"></div>
+                    </div>
+                </div>
+
+                <div id="page-progress" class="page">
+                    <div class="page-header">
+                        <h2>进度更新</h2>
+                        <p class="page-desc">更新关键结果的当前值，查看进度</p>
+                        <select id="progress-quarter-filter" class="form-control"></select>
+                    </div>
+                    <div id="progress-list" class="progress-list"></div>
+                </div>
+
+                <div id="page-meetings" class="page">
+                    <div class="page-header">
+                        <h2>一对一会议</h2>
+                        <p class="page-desc">记录管理者与下属的会议内容</p>
+                        <button class="btn btn-primary" onclick="showAddMeetingModal()">+ 新建会议</button>
+                    </div>
+                    <div id="meetings-list" class="meetings-list"></div>
+                </div>
+
+                <div id="page-surveys" class="page">
+                    <div class="page-header">
+                        <h2>脉搏调研</h2>
+                        <p class="page-desc">定期匿名调研，收集员工反馈</p>
+                        <div class="header-actions">
+                            <button class="btn btn-primary" onclick="showAddSurveyModal()">+ 创建调研</button>
+                        </div>
+                    </div>
+                    <div class="survey-tabs">
+                        <button class="tab-btn active" data-tab="survey-list">调研列表</button>
+                        <button class="tab-btn" data-tab="survey-results">统计结果</button>
+                    </div>
+                    <div class="tab-content active" id="tab-survey-list">
+                        <div id="surveys-list" class="surveys-list"></div>
+                    </div>
+                    <div class="tab-content" id="tab-survey-results">
+                        <div id="survey-results-container" class="survey-results"></div>
+                    </div>
+                </div>
+
+                <div id="page-evaluations" class="page">
+                    <div class="page-header">
+                        <h2>绩效评估</h2>
+                        <p class="page-desc">年度评估流程：自评→上级评→HR确认</p>
+                        <div class="header-actions">
+                            <button class="btn btn-primary" onclick="showAddEvaluationModal()">+ 发起评估</button>
+                        </div>
+                    </div>
+                    <div id="evaluations-list" class="evaluations-list"></div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">标题</h3>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+            <div class="modal-footer" id="modal-footer"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

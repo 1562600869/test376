@@ -1,0 +1,39 @@
+{
+  "items": [
+    {
+      "id": "2025-Q1",
+      "name": "2025年第一季度",
+      "year": 2025,
+      "quarter": 1,
+      "active": false
+    },
+    {
+      "id": "2025-Q2",
+      "name": "2025年第二季度",
+      "year": 2025,
+      "quarter": 2,
+      "active": false
+    },
+    {
+      "id": "2025-Q3",
+      "name": "2025年第三季度",
+      "year": 2025,
+      "quarter": 3,
+      "active": false
+    },
+    {
+      "id": "2025-Q4",
+      "name": "2025年第四季度",
+      "year": 2025,
+      "quarter": 4,
+      "active": true
+    },
+    {
+      "id": "2026-Q1",
+      "name": "2026年第一季度",
+      "year": 2026,
+      "quarter": 1,
+      "active": false
+    }
+  ]
+}
